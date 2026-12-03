@@ -27,7 +27,7 @@
 <body class="min-h-screen flex flex-col items-center justify-center p-6 md:p-10">
 
   <!-- 調整寬度限制，讓 2x2 排列更集中美觀 -->
-  <div class="w-full max-w-5xl space-y-12">
+  <div class="w-full max-w-7xl space-y-12">
     
     <!-- Header -->
     <div class="text-center space-y-4">
@@ -39,124 +39,122 @@
     </div>
 
     <!-- Cards Container -->
-    <!-- 強制設定 md 以上為 2欄 (上2下2佈局) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      
+    <!-- 4 欄排版：第一列儀表板、第二列管理系統；同主題（流路、體能）上下對齊 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- 第一列：儀表板 -->
       <!-- System 5: Training Flow Dashboard (Red) -->
-      <a href="https://training-dashboard-three-rho.vercel.app/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-red-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-red-100"></div>
+      <a href="https://training-dashboard-three-rho.vercel.app/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-red-100"></div>
         <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-red-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-red-500/30">
+          <div class="w-12 h-12 rounded-xl bg-red-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-red-500/30">
             <i class="ri-dashboard-3-line"></i>
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-red-600 transition">流路儀表板</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-red-600 transition">流路儀表板</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
             全年每日訓練負載視覺化、外勤分隊人力調用預估與尖峰日提醒。
           </p>
-          <div class="flex items-center text-base font-bold text-red-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
+          <div class="flex items-center text-sm font-bold text-red-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
           </div>
         </div>
       </a>
-
-      <!-- System 2: Venue Booking (Indigo) -->
-      <a href="https://tfd-train.github.io/Facility-Booking/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-indigo-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-indigo-100"></div>
-        <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-indigo-500/30">
-            <i class="ri-building-2-fill"></i>
-          </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-indigo-600 transition">場地借用管理</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
-            訓練場地預約申請、防撞期檢核、自動同步 Google 日曆與使用紀錄照片上傳。
-          </p>
-          <div class="flex items-center text-base font-bold text-indigo-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
-          </div>
-        </div>
-      </a>
-
-      <!-- System 3: EV Training Statistics (Emerald) -->
-      <a href="https://tfd-train.github.io/Electric-Vehicle/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-emerald-100"></div>
-        <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-emerald-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-emerald-500/30">
-            <i class="ri-charging-pile-2-fill"></i>
-          </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-emerald-600 transition">電動車訓練統計</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
-            電動車救援訓練場次與人數管理、智慧日曆批次輸入、雲端資料庫同步與報表匯出。
-          </p>
-          <div class="flex items-center text-base font-bold text-emerald-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
-          </div>
-        </div>
-      </a>
-
-      <!-- System 4: Physical Fitness (Cyan) - 已上線版本 -->
-      <a href="https://tfd-train.github.io/Fitness-Record/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-cyan-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-cyan-100"></div>
-        <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-cyan-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-cyan-500/30">
-            <i class="ri-run-fill"></i>
-          </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-cyan-600 transition">體能成績管理</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
-            常年訓練新式體能測驗成績登錄、個人數據追蹤與成績統計分析管理。
-          </p>
-          <div class="flex items-center text-base font-bold text-cyan-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
-          </div>
-        </div>
-      </a>
-
       <!-- System 7: Fitness Test Dashboard (Rose) -->
-      <a href="https://tfd-train.github.io/Fitness-Test-Dashboard/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-rose-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-rose-100"></div>
+      <a href="https://tfd-train.github.io/Fitness-Test-Dashboard/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-rose-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-rose-100"></div>
         <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-rose-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-rose-500/30">
+          <div class="w-12 h-12 rounded-xl bg-rose-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-rose-500/30">
             <i class="ri-heart-pulse-fill"></i>
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-rose-600 transition">體能測驗儀表板</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-rose-600 transition">體能測驗儀表板</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
             體能測驗成績總覽、各大隊／分隊不及格率與弱項分析、輔導名單與加強建議。
           </p>
-          <div class="flex items-center text-base font-bold text-rose-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
+          <div class="flex items-center text-sm font-bold text-rose-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
           </div>
         </div>
       </a>
-
-      <!-- System 1: Training Flow (Blue) -->
-      <a href="https://tfd-train.github.io/Training-Flow-Management/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-blue-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-blue-100"></div>
+      <!-- System 3: EV Training Statistics (Emerald) -->
+      <a href="https://tfd-train.github.io/Electric-Vehicle/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-emerald-100"></div>
         <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-blue-500/30">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-emerald-500/30">
+            <i class="ri-charging-pile-2-fill"></i>
+          </div>
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition">電動車訓練統計</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
+            電動車救援訓練場次與人數管理、智慧日曆批次輸入、雲端資料庫同步與報表匯出。
+          </p>
+          <div class="flex items-center text-sm font-bold text-emerald-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
+          </div>
+        </div>
+      </a>
+      <div class="hidden lg:block" aria-hidden="true"></div>
+
+      <!-- 第二列：管理系統 -->
+      <!-- System 1: Training Flow (Blue) -->
+      <a href="https://tfd-train.github.io/Training-Flow-Management/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-blue-100"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-blue-500/30">
             <i class="ri-flow-chart"></i>
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-blue-600 transition">訓練流路管理</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition">訓練流路管理</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
             規劃年度訓練課程、消防/非消防人員班期安排、甘特圖排程與 A3 報表輸出。
           </p>
-          <div class="flex items-center text-base font-bold text-blue-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
+          <div class="flex items-center text-sm font-bold text-blue-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
           </div>
         </div>
       </a>
-
-      <!-- System 6: Room Manager (Amber) -->
-      <a href="https://yuan-5149.github.io/tca-room-manager/" class="group block bg-white rounded-[2.5rem] p-8 md:p-10 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-amber-50 rounded-bl-[6rem] -mr-12 -mt-12 transition duration-500 group-hover:bg-amber-100"></div>
+      <!-- System 4: Physical Fitness (Cyan) - 已上線版本 -->
+      <a href="https://tfd-train.github.io/Fitness-Record/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-cyan-100"></div>
         <div class="relative z-10 flex flex-col h-full">
-          <div class="w-16 h-16 rounded-2xl bg-amber-500 flex items-center justify-center text-white text-3xl mb-6 shadow-lg shadow-amber-500/30">
+          <div class="w-12 h-12 rounded-xl bg-cyan-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-cyan-500/30">
+            <i class="ri-run-fill"></i>
+          </div>
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-cyan-600 transition">體能成績管理</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
+            常年訓練新式體能測驗成績登錄、個人數據追蹤與成績統計分析管理。
+          </p>
+          <div class="flex items-center text-sm font-bold text-cyan-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
+          </div>
+        </div>
+      </a>
+      <!-- System 2: Venue Booking (Indigo) -->
+      <a href="https://tfd-train.github.io/Facility-Booking/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-indigo-100"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-indigo-500/30">
+            <i class="ri-building-2-fill"></i>
+          </div>
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-indigo-600 transition">場地借用管理</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
+            訓練場地預約申請、防撞期檢核、自動同步 Google 日曆與使用紀錄照片上傳。
+          </p>
+          <div class="flex items-center text-sm font-bold text-indigo-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
+          </div>
+        </div>
+      </a>
+      <!-- System 6: Room Manager (Amber) -->
+      <a href="https://yuan-5149.github.io/tca-room-manager/" class="group block bg-white rounded-3xl p-6 border border-slate-200 shadow-lg card-hover relative overflow-hidden h-full">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-bl-[4rem] -mr-8 -mt-8 transition duration-500 group-hover:bg-amber-100"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-amber-500/30">
             <i class="ri-hotel-bed-fill"></i>
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 group-hover:text-amber-600 transition">住宿管理系統</h2>
-          <p class="text-slate-500 text-base leading-relaxed mb-8 flex-grow">
+          <h2 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-amber-600 transition">住宿管理系統</h2>
+          <p class="text-slate-500 text-sm leading-relaxed mb-5 flex-grow">
             受訓班期住宿排房、5F/6F 平面配置與床位管理、住宿排程與名冊匯出。
           </p>
-          <div class="flex items-center text-base font-bold text-amber-600 mt-auto">
-            進入系統 <i class="ri-arrow-right-line ml-2 text-xl transition-transform group-hover:translate-x-2"></i>
+          <div class="flex items-center text-sm font-bold text-amber-600 mt-auto">
+            進入系統 <i class="ri-arrow-right-line ml-1 text-lg transition-transform group-hover:translate-x-2"></i>
           </div>
         </div>
       </a>
