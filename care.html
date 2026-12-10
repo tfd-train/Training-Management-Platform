@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安心服務儀表板</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f5,#111615);--card:light-dark(#fff,#1a2120);--ink:light-dark(#15201e,#e7efed);--mut:light-dark(#5a6966,#9aaba7);--line:light-dark(#d9e2e0,#2b3533);--ac:#0f766e;--ac2:light-dark(#d5efeb,#12322e);--amb:light-dark(#b45309,#f0a33a);--hd:light-dark(#0f2a27,#0a1514)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--hd);color:#fff;border-bottom:6px solid var(--ac);padding:22px 0}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.15}
+header p{margin:4px 0 0;color:#b9cbc7}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+a.btn,button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #33504b;background:#1b3a36;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+a.btn.pri{background:var(--ac);border-color:var(--ac);font-weight:700}
+.filters{background:var(--card);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:5}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filters label{display:grid;gap:2px;color:var(--mut);font-size:14px}
+select,input{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters .clr{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.src{margin-left:auto;color:var(--mut);font-size:14px;text-align:right}
+main{padding:24px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut)}
+.kpi small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+h2{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.months{display:flex;align-items:flex-end;gap:6px;height:210px;border-bottom:1px solid var(--line)}
+.months button{all:unset;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.months button i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.months button.off i{opacity:.25}
+.months button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mlab{display:flex;gap:6px;font-size:13px;color:var(--mut)}.mlab span{flex:1;text-align:center}
+.bars{display:grid;gap:8px}
+.bar{all:unset;display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;min-height:34px;font-size:15px}
+.bar:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar .t{height:20px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ac)}
+.bar.sel .t i{background:var(--amb)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.bar .v b{color:var(--ink)}
+.full{margin-top:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500;white-space:nowrap;cursor:pointer;user-select:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.d{white-space:nowrap}
+td .det{display:block;color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:700;background:var(--ac2);color:var(--ac);white-space:nowrap}
+.fund{white-space:nowrap}.fund.x{color:var(--mut)}
+.notes{margin:0;padding-left:1.2em;color:var(--mut)}.notes li{margin:2px 0}
+.ok{color:var(--ac);font-weight:700}.warn{color:var(--amb);font-weight:700}
+.state{text-align:center;padding:60px 20px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.src{margin-left:0;text-align:left;flex-basis:100%}}
+@media(max-width:600px){.filters{position:static}.bar{grid-template-columns:6.5em minmax(0,1fr) auto;font-size:14px}.months{height:160px}}
+@media print{.filters,header .btns{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1 id="title">安心服務儀表板</h1>
+      <p>臺北市政府消防局｜辦理安心服務彙整</p>
+    </div>
+    <div class="btns">
+      <a class="btn" href="./">← 返回平台</a>
+      <a class="btn" id="sheetLink" target="_blank" rel="noopener">開啟試算表</a>
+      <button type="button" id="reload">重新整理資料</button>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <label>服務類型<select id="fType"><option value="">全部</option></select></label>
+    <label>主辦單位<select id="fOrg"><option value="">全部</option></select></label>
+    <label>月份<select id="fMonth"><option value="">全年</option></select></label>
+    <label>搜尋名稱<input id="fQ" type="search" placeholder="例如：團體諮商"></label>
+    <button type="button" class="clr" id="clear">清除篩選</button>
+    <div class="src" id="src">讀取中…</div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap" id="app"><div class="card state">正在讀取 Google 試算表…</div></div>
+</main>
+
+<script>
+const SHEET_ID = '1-i_5woWbVXchnyl5fgc_4wdSKQw0UOeQ';
+const GID = '1698301753';
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&gid=${GID}`;
+document.getElementById('sheetLink').href = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=${GID}`;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('zh-TW');
+
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f='';}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}
+    else f+=c;}
+  if(f||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+
+function typeOf(name){
+  if(/自殺防治/.test(name))return '自殺防治宣導';
+  if(/團體諮商|諮商團體/.test(name))return '團體諮商';
+  if(/健康檢查|健檢/.test(name))return '健康諮詢';
+  if(/手作|紓壓|舒壓|精油|多肉|珍珠|刮痧|肌筋膜/.test(name))return '紓壓活動';
+  return '講座課程';
+}
+function orgOf(o){
+  o=(o||'').trim();
+  if(!o)return '未填';
+  if(/轉介機構/.test(o))return '轉介機構';
+  if(/訓中/.test(o))return '訓練中心';
+  if(/大隊|^[一二三四五六七八九]大$/.test(o))return '各大隊';
+  if(/衛生局|心衛/.test(o))return '衛生局心衛中心';
+  if(/人事室/.test(o))return '人事室';
+  if(/督察室/.test(o))return '督察室';
+  if(/救指/.test(o))return '救災救護指揮中心';
+  return o;
+}
+// 依日期字串與名稱裡的「(4/9-15人;…)」明細，拆出每月的人次與場次
+function monthSplit(date, detail, people, sessions){
+  const det=[...detail.matchAll(/(\d{1,2})\/(\d{1,2})\s*-\s*(\d+)\s*人/g)].map(m=>({m:+m[1],d:+m[2],p:+m[3]}));
+  if(det.length){
+    const out={};det.forEach(x=>{out[x.m]=out[x.m]||{p:0,s:0};out[x.m].p+=x.p;out[x.m].s+=1;});
+    // 明細場次若少於登錄場次（例如同日多場），差額記在第一個月
+    const ds=det.length;if(sessions>ds){out[det[0].m].s+=sessions-ds;}
+    return {out,first:{m:det[0].m,d:det[0].d}};
+  }
+  const ms=[...date.matchAll(/(\d{1,2})月(\d{1,2})?/g)].map(m=>({m:+m[1],d:+(m[2]||1)}));
+  if(!ms.length)return {out:{},first:{m:99,d:99}};
+  const uniq=[...new Set(ms.map(x=>x.m))];const out={};
+  uniq.forEach((m,i)=>{out[m]={p:Math.round(people/uniq.length),s:Math.floor(sessions/uniq.length)+(i<sessions%uniq.length?1:0)};});
+  return {out,first:ms[0]};
+}
+
+let ALL=[], META={};
+const F={type:'',org:'',month:'',q:''};
+let sortKey='date', sortDir=1;
+
+function build(rows){
+  let h=rows.findIndex(r=>r.some(c=>c.trim()==='名稱'));
+  if(h<0)throw new Error('找不到「名稱」標題列');
+  const hdr=rows[h].map(c=>c.trim());
+  const ci={no:0,date:hdr.indexOf('辦理日期'),name:hdr.indexOf('名稱'),fund:hdr.indexOf('經費'),org:hdr.indexOf('主辦單位')};
+  // 人次、場次是「名稱」右邊兩個沒有標題的欄位
+  ci.people=hdr.findIndex((c,i)=>i>ci.name&&/人/.test(c)); if(ci.people<0)ci.people=ci.name+1;
+  ci.sess=hdr.findIndex((c,i)=>i>ci.name&&/場/.test(c)); if(ci.sess<0)ci.sess=ci.name+2;
+  const title=(rows.slice(0,h).flat().find(c=>c.trim())||'').trim();
+  const out=[];let lastFund=null,sheetTotal=null;
+  for(const r of rows.slice(h+1)){
+    const raw=(r[ci.name]||'').trim();
+    const pv=(r[ci.people]||'').trim(), sv=(r[ci.sess]||'').trim();
+    if(!raw){ if(pv&&/^\d+$/.test(pv.replace(/,/g,'')))sheetTotal={p:+pv.replace(/,/g,''),s:+sv.replace(/,/g,'')||0}; continue; }
+    const detM=raw.match(/[（(]\s*\d{1,2}\/\d{1,2}\s*-[^)）]*[)）]/);
+    const detail=detM?detM[0]:'';
+    const name=raw.replace(detail,'').replace(/\s*\n\s*/g,'').trim();
+    const date=(r[ci.date]||'').trim().replace(/^\d{3}年/,'').replace(/、\d{3}年/g,'、');
+    const people=+pv.replace(/,/g,'')||0, sessions=+sv.replace(/,/g,'')||0;
+    const fv=(r[ci.fund]||'').trim().replace(/,/g,'');
+    let fund={amount:0,label:''};
+    if(/^\d+$/.test(fv)){fund={amount:+fv,label:fmt(fv)+' 元'};lastFund={no:(r[0]||'').trim(),label:fund.label};}
+    else if(!fv){fund={amount:0,label:lastFund?`併入第 ${lastFund.no} 項`:'未填',merged:!!lastFund};}
+    else {fund={amount:0,label:fv};lastFund={no:(r[0]||'').trim(),label:fv};}
+    const orgRaw=(r[ci.org]||'').trim();
+    const ms=monthSplit(date,detail,people,sessions);
+    out.push({no:(r[0]||'').trim(),date,name,detail:detail.replace(/^[（(]|[)）]$/g,''),people,peopleBlank:!pv,sessions,fund,orgRaw,org:orgOf(orgRaw),type:typeOf(name),months:ms.out,sortD:ms.first.m*100+ms.first.d});
+  }
+  return {list:out,title,sheetTotal};
+}
+
+function filtered(){
+  const q=F.q.trim();
+  return ALL.filter(x=>(!F.type||x.type===F.type)&&(!F.org||x.org===F.org)&&(!F.month||x.months[F.month])&&(!q||x.name.includes(q)||x.orgRaw.includes(q)));
+}
+function pplIn(x){return F.month?(x.months[F.month]?.p||0):x.people;}
+function sessIn(x){return F.month?(x.months[F.month]?.s||0):x.sessions;}
+
+function barList(groups,key,cur){
+  const max=Math.max(1,...groups.map(g=>g.p));
+  return groups.map(g=>`<button class="bar${cur===g.k?' sel':''}" data-f="${key}" data-v="${esc(g.k)}" title="點選篩選：${esc(g.k)}"><span>${esc(g.k)}</span><span class="t"><i style="width:${g.p/max*100}%"></i></span><span class="v"><b>${fmt(g.p)}</b> 人次・${g.s} 場</span></button>`).join('');
+}
+function group(list,fn){
+  const m={};list.forEach(x=>{const k=fn(x);m[k]=m[k]||{k,p:0,s:0,n:0};m[k].p+=pplIn(x);m[k].s+=sessIn(x);m[k].n++;});
+  return Object.values(m).sort((a,b)=>b.p-a.p||b.s-a.s);
+}
+
+function render(){
+  const list=filtered();
+  const P=list.reduce((a,x)=>a+pplIn(x),0), S=list.reduce((a,x)=>a+sessIn(x),0);
+  const fundList=list.filter(x=>x.fund.amount>0), fund=fundList.reduce((a,x)=>a+x.fund.amount,0);
+  const noFund=list.filter(x=>/未提供/.test(x.fund.label)).length;
+  // 月份圖（不受月份篩選影響，才看得到全年分布）
+  const base=ALL.filter(x=>(!F.type||x.type===F.type)&&(!F.org||x.org===F.org)&&(!F.q||x.name.includes(F.q.trim())||x.orgRaw.includes(F.q.trim())));
+  const mon={};for(let m=1;m<=12;m++)mon[m]={p:0,s:0};
+  base.forEach(x=>Object.entries(x.months).forEach(([m,v])=>{if(mon[m]){mon[m].p+=v.p;mon[m].s+=v.s;}}));
+  const mmax=Math.max(1,...Object.values(mon).map(v=>v.p));
+  const busiest=Object.entries(mon).sort((a,b)=>b[1].p-a[1].p)[0];
+
+  const rows=[...list].sort((a,b)=>{
+    const k=sortKey;let va,vb;
+    if(k==='date'){va=a.sortD;vb=b.sortD;}else if(k==='people'){va=pplIn(a);vb=pplIn(b);}else if(k==='sessions'){va=sessIn(a);vb=sessIn(b);}else if(k==='fund'){va=a.fund.amount;vb=b.fund.amount;}else{va=a[k];vb=b[k];}
+    return (va>vb?1:va<vb?-1:0)*sortDir || a.sortD-b.sortD;
+  });
+  const arrow=k=>sortKey===k?(sortDir>0?' ▲':' ▼'):'';
+  const T=META.sheetTotal, sumP=ALL.reduce((a,x)=>a+x.people,0), sumS=ALL.reduce((a,x)=>a+x.sessions,0);
+  const blanks=ALL.filter(x=>x.peopleBlank);
+
+  $('#app').innerHTML=`
+  <section class="kpis">
+    <div class="card kpi"><b>${list.length}</b><span>辦理項目</span><small>${F.month?F.month+' 月有辦理的項目':'全年'}</small></div>
+    <div class="card kpi"><b>${fmt(S)}</b><span>場次</span><small>平均每項 ${list.length?(S/list.length).toFixed(1):0} 場</small></div>
+    <div class="card kpi"><b>${fmt(P)}</b><span>服務人次</span><small>平均每場 ${S?Math.round(P/S):0} 人</small></div>
+    <div class="card kpi"><b>${fmt(fund)}</b><span>明列經費（元）</span><small>${fundList.length} 筆有金額，${noFund} 項未提供</small></div>
+  </section>
+
+  <section class="card full">
+    <h2>每月服務人次</h2>
+    <p class="sub">多日或跨月的活動依名稱後的明細（如 4/9-15人）分到各月；點長條可篩選該月。${busiest&&busiest[1].p?`人次最多的是 <b>${busiest[0]} 月</b>（${fmt(busiest[1].p)} 人次）。`:''}</p>
+    <div class="months">${Object.entries(mon).map(([m,v])=>`<button data-f="month" data-v="${m}" class="${F.month&&F.month!==m?'off':''}" title="${m} 月：${v.p} 人次、${v.s} 場"><span>${v.p?fmt(v.p):''}</span><i style="height:${v.p/mmax*85}%"></i></button>`).join('')}</div>
+    <div class="mlab">${Object.keys(mon).map(m=>`<span>${m}月</span>`).join('')}</div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>服務類型</h2><p class="sub">依活動名稱自動歸類；點選可篩選</p><div class="bars">${barList(group(list,x=>x.type),'type',F.type)}</div></div>
+    <div class="card"><h2>主辦單位</h2><p class="sub">相近的寫法合併（如「訓中」「訓中協助辦理」→ 訓練中心）</p><div class="bars">${barList(group(list,x=>x.org),'org',F.org)}</div></div>
+  </section>
+
+  <section class="card full">
+    <h2>辦理明細</h2>
+    <p class="sub">共 ${rows.length} 項；點欄位標題可排序${F.month?`；人次、場次為 ${F.month} 月的部分`:''}</p>
+    <div class="scroll"><table>
+      <thead><tr><th data-s="no" class="n">#${arrow('no')}</th><th data-s="date">辦理日期${arrow('date')}</th><th data-s="name">名稱${arrow('name')}</th><th data-s="type">類型${arrow('type')}</th><th data-s="people" class="n">人次${arrow('people')}</th><th data-s="sessions" class="n">場次${arrow('sessions')}</th><th data-s="fund" class="n">經費${arrow('fund')}</th><th data-s="org">主辦單位${arrow('org')}</th></tr></thead>
+      <tbody>${rows.map(x=>`<tr><td class="n">${esc(x.no)}</td><td class="d">${esc(x.date)}</td><td>${esc(x.name)}${x.detail?`<span class="det">${esc(x.detail)}</span>`:''}</td><td><span class="tag">${esc(x.type)}</span></td><td class="n">${x.peopleBlank?'<span class="warn">未填</span>':fmt(pplIn(x))}</td><td class="n">${sessIn(x)}</td><td class="n fund${x.fund.amount?'':' x'}">${esc(x.fund.label)}</td><td>${esc(x.orgRaw||'未填')}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </section>
+
+  <section class="card full">
+    <h2>資料檢核</h2>
+    <ul class="notes">
+      <li>${T?(T.p===sumP&&T.s===sumS?`<span class="ok">✓ 與試算表合計列相符</span>：${fmt(sumP)} 人次、${sumS} 場次。`:`<span class="warn">⚠ 與試算表合計列不同</span>：試算表 ${fmt(T.p)} 人次／${T.s} 場，逐項加總 ${fmt(sumP)} 人次／${sumS} 場。`):`試算表沒有合計列；逐項加總 ${fmt(sumP)} 人次、${sumS} 場次。`}</li>
+      ${blanks.length?`<li><span class="warn">${blanks.length} 項沒有填人次</span>：${blanks.map(x=>`第 ${esc(x.no)} 項 ${esc(x.date)} ${esc(x.name)}`).join('；')}。補上後按「重新整理資料」即可。</li>`:''}
+      <li>經費欄空白視為與上一筆共用同一筆經費（例如同一系列活動分場辦理），顯示為「併入第 N 項」。</li>
+      <li>服務類型由名稱關鍵字判斷：自殺防治、團體諮商、健康檢查、手作／紓壓，其餘歸為講座課程。</li>
+    </ul>
+  </section>`;
+}
+
+function fillSelect(id,vals,cur){const s=$(id);const first=s.options[0].outerHTML;s.innerHTML=first+vals.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');}
+function syncControls(){
+  fillSelect('#fType',[...new Set(ALL.map(x=>x.type))],F.type);
+  fillSelect('#fOrg',[...new Set(ALL.map(x=>x.org))],F.org);
+  const ms=[...new Set(ALL.flatMap(x=>Object.keys(x.months)))].sort((a,b)=>a-b);
+  const s=$('#fMonth');s.innerHTML='<option value="">全年</option>'+ms.map(m=>`<option value="${m}"${m===F.month?' selected':''}>${m} 月</option>`).join('');
+  $('#fQ').value=F.q;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]');
+  if(b){const k=b.dataset.f,v=b.dataset.v;F[k]=F[k]===v?'':v;syncControls();render();return;}
+  const th=e.target.closest('th[data-s]');
+  if(th){const k=th.dataset.s;if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=['people','sessions','fund'].includes(k)?-1:1;}render();}
+});
+$('#fType').onchange=e=>{F.type=e.target.value;render();};
+$('#fOrg').onchange=e=>{F.org=e.target.value;render();};
+$('#fMonth').onchange=e=>{F.month=e.target.value;render();};
+$('#fQ').oninput=e=>{F.q=e.target.value;render();};
+$('#clear').onclick=()=>{Object.keys(F).forEach(k=>F[k]='');syncControls();render();};
+$('#reload').onclick=load;
+
+async function load(){
+  $('#src').textContent='讀取中…';
+  try{
+    const r=await fetch(CSV_URL+'&_='+Date.now(),{cache:'no-store'});
+    const text=await r.text();
+    if(!r.ok||/^\s*</.test(text))throw new Error('試算表無法讀取（可能未開放「知道連結的人可檢視」）');
+    const d=build(parseCSV(text));
+    if(!d.list.length)throw new Error('試算表沒有資料列');
+    ALL=d.list;META=d;
+    if(d.title){$('#title').textContent=d.title.replace(/彙整表$/,'')+'儀表板';document.title=$('#title').textContent;}
+    $('#src').innerHTML=`資料來源：Google 試算表（即時）<br>更新於 ${new Date().toLocaleString('zh-TW',{hour12:false})}`;
+    syncControls();render();
+  }catch(err){
+    $('#src').textContent='讀取失敗';
+    $('#app').innerHTML=`<div class="card state"><h2>讀不到試算表</h2><p class="sub">${esc(err.message)}</p><button type="button" onclick="load()">再試一次</button></div>`;
+  }
+}
+load();
+</script>
+</body>
+</html>

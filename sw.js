@@ -1,5 +1,5 @@
 // Service Worker：離線可開啟頁面；資料 API（Google Apps Script 等）一律走網路
-const CACHE = 'portal-v3';
+const CACHE = 'portal-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg', './favicon.ico'];
 
 self.addEventListener('install', e => {
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // 動態資料不快取
-  if (/script\.google(usercontent)?\.com|googleapis\.com|firebaseio|firestore/.test(url.hostname)) return;
+  if (/script\.google(usercontent)?\.com|docs\.google\.com|googleapis\.com|firebaseio|firestore/.test(url.hostname)) return;
   // 頁面：網路優先，離線時用快取
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })
